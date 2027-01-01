@@ -28,6 +28,7 @@ class G2PModelTester () :
         self.pmass = kwargs.get ("pmass", 0.0)
         self.probs = kwargs.get ("probs", False)
         self.verbose = kwargs.get ("verbose", False)
+        self.threads = kwargs.get ("threads", 1)
         self.logger = self.setupLogger ()
 
     def setupLogger (self) :
@@ -151,6 +152,7 @@ class G2PModelTester () :
             u"--accumulate={0}".format (str (self.accumulate).lower ()),
             u"--pmass={0}".format (self.pmass),
             u"--nlog_probs={0}".format (str(not self.probs).lower ()),
+            u"--threads={0}".format (self.threads),
             u"--wordlist={0}".format (word_list)
         ]
 
@@ -331,6 +333,9 @@ if __name__ == "__main__" :
     parser.add_argument ("--probs", "-pr", help="Print exp(-val) "
                          "instead of default -log values.", default=False,
                          action="store_true")
+    parser.add_argument ("--threads", help="Number of parallel threads "
+                         "(OpenMP). 0 uses all available cores.",
+                         default=1, type=int)
     parser.add_argument ("--word_list", "-wl", help="Input word or word list to apply "
                         "G2P model to.", type=str)
 

@@ -95,6 +95,8 @@ bin_PROGRAMS = phonetisaurus-align$(EXEEXT) \
 	phonetisaurus-g2prnn$(EXEEXT) rnnlm$(EXEEXT)
 @OPENMP_TRUE@@WANT_OPENMP_TRUE@am__append_1 = $(OPENMP_CXXFLAGS)
 @OPENMP_TRUE@@WANT_OPENMP_TRUE@am__append_2 = $(OPENMP_LDFLAGS)
+@OPENMP_TRUE@@WANT_OPENMP_TRUE@am__append_3 = $(OPENMP_CXXFLAGS)
+@OPENMP_TRUE@@WANT_OPENMP_TRUE@am__append_4 = $(OPENMP_LDFLAGS)
 subdir = .
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/.autoconf/m4/libtool.m4 \
@@ -540,8 +542,9 @@ phonetisaurus_arpa2wfst_SOURCES = src/bin/phonetisaurus-arpa2wfst.cc src/include
 phonetisaurus_arpa2wfst_CXXFLAGS = $(OPENFST_CXXFLAGS) $(UTFCPP_CXXFLAGS)
 phonetisaurus_arpa2wfst_LDADD = $(OPENFST_LDFLAGS)
 phonetisaurus_g2pfst_SOURCES = src/bin/phonetisaurus-g2pfst.cc src/include/PhonetisaurusScript.h src/include/PhonetisaurusRex.h src/lib/util.cc src/include/util.h
-phonetisaurus_g2pfst_CXXFLAGS = $(OPENFST_CXXFLAGS) $(UTFCPP_CXXFLAGS) -funroll-loops
-phonetisaurus_g2pfst_LDADD = $(OPENFST_LDFLAGS)
+phonetisaurus_g2pfst_CXXFLAGS = $(OPENFST_CXXFLAGS) $(UTFCPP_CXXFLAGS) \
+	-funroll-loops $(am__append_3)
+phonetisaurus_g2pfst_LDADD = $(OPENFST_LDFLAGS) $(am__append_4)
 phonetisaurus_g2prnn_SOURCES = src/bin/phonetisaurus-g2prnn.cc src/include/LegacyRnnLMHash.h src/include/LegacyRnnLMDecodable.h src/include/LegacyRnnLMReader.h src/include/RnnLMDecoder.h src/lib/util.cc src/include/util.h src/3rdparty/rnnlm/rnnlmlib.cpp src/3rdparty/rnnlm/rnnlmlib.h
 phonetisaurus_g2prnn_CXXFLAGS = $(OPENFST_CXXFLAGS) $(UTFCPP_CXXFLAGS) \
 	-I$(top_srcdir)/src/3rdparty/rnnlm \
